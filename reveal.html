@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Scalable Personal Budget Tracker — Industrial Practice Defense
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Reveal.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/night.css"
+      id="theme"
+    />
+
+    <style>
+      :root {
+        --accent: #4dd0e1;
+        --highlight: #ffab40;
+      }
+
+      /* Base sizing for projector/readability */
+      .reveal {
+        font-size: 1.6rem; /* body text size */
+      }
+
+      /* Headings */
+      h1 {
+        font-size: 4rem;
+        color: var(--accent);
+        margin: 0 0 0.3em 0;
+        text-align: center;
+      }
+      h2 {
+        font-size: 2.4rem;
+        color: var(--highlight);
+        margin-bottom: 0.4em;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 8px;
+      }
+      p,
+      li {
+        font-size: 1.6rem;
+        line-height: 1.8;
+        color: #e0f7fa;
+      }
+
+      /* Title slide */
+      .title-slide {
+        text-align: center !important;
+      }
+      .subtitle {
+        font-size: 2rem;
+        color: var(--highlight);
+        margin-bottom: 0.6em;
+      }
+      .meta p {
+        margin: 6px 0;
+        font-size: 1.4rem;
+        color: #bfefff;
+      }
+
+      /* Content layout */
+      .content {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      ul {
+        margin-left: 1.1em;
+      }
+      .muted {
+        color: #b2ebf2;
+        font-size: 1.3rem;
+      }
+
+      /* Images */
+      .diagram {
+        width: 95%; /* use almost the full width of the slide */
+        height: auto; /* maintain aspect ratio */
+        max-height: 80vh; /* limit height to 80% of viewport to prevent overflow */
+        margin: 0 auto; /* center horizontally */
+        display: block; /* ensures it’s treated as a block element */
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Quote style */
+      .quote {
+        font-style: italic;
+        color: #b2ebf2;
+        border-left: 4px solid var(--accent);
+        padding-left: 12px;
+        margin-top: 10px;
+      }
+
+      /* Make sure lists have breathing room on projector */
+      .spaced-list li {
+        margin-bottom: 0.6em;
+      }
+
+      /* Very small screens fallback */
+      @media (max-width: 800px) {
+        .reveal {
+          font-size: 1.1rem;
+        }
+        h1 {
+          font-size: 2.2rem;
+        }
+        h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1: Title -->
+        <section
+          class="title-slide"
+          data-background-gradient="linear-gradient(to right, #1e3c72, #2a5298)"
+        >
+          <div class="content">
+            <h1>Scalable Personal Budget Tracker</h1>
+            <p class="subtitle">Industrial Practice — Project Defense</p>
+            <div class="meta">
+              <p><strong>Presented by:</strong> Sifan Geremu — ID: 0941/15</p>
+              <p><strong>Host Organization:</strong> Kuraz Technologies PLC</p>
+              <p>
+                <strong>Course:</strong> Industrial Practice (CoSc3122) —
+                Advisor: Mr. Tadese K.
+              </p>
+              <p><strong>Presentation Date:</strong> November 07, 2023</p>
+            </div>
+            <p class="muted">
+              A secure, scalable solution for personal financial management —
+              backend development, API design and deployment.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2: Agenda -->
+        <section>
+          <div class="content">
+            <h2>Agenda</h2>
+            <ul class="spaced-list">
+              <li class="fragment">Introduction & Organization Background</li>
+              <li class="fragment">
+                Project Introduction, Problem Statement & Justification
+              </li>
+              <li class="fragment">Objectives & Literature Review</li>
+              <li class="fragment">System Models (Use Case & Class Diagram)</li>
+              <li class="fragment">Methodology, Tools & Implementation</li>
+              <li class="fragment">Challenges, Solutions & Benefits</li>
+              <li class="fragment">Conclusion, Recommendations & Live Demo</li>
+              <li class="fragment">Q&A</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3: Organization Background -->
+        <section>
+          <div class="content">
+            <h2>1. Introduction — Organization Background</h2>
+            <p>
+              <strong>Kuraz Technologies PLC</strong> is a local ICT product
+              company focused on education and enterprise software. It provides
+              tailored web and mobile solutions for institutions across
+              Ethiopia.
+            </p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                I chose Kuraz for its active product development culture and
+                mentorship opportunities that align with my career goals.
+              </li>
+              <li class="fragment">
+                Assigned Section: Backend / API Development within the Software
+                Development Team — responsibilities included database modeling,
+                API endpoints, and authentication.
+              </li>
+              <li class="fragment">
+                Team Workflow: Agile Scrum (1-week sprints), GitHub for version
+                control, Trello for tracking, and daily standups for
+                coordination.
+              </li>
+            </ul>
+            <p class="muted">
+              This placement exposed me to a full development lifecycle and
+              real-world engineering constraints (performance, security,
+              maintainability).
+            </p>
+          </div>
+        </section>
+
+        <!-- 4: Project Intro & Problem -->
+        <section>
+          <div class="content">
+            <h2>2. Project Introduction & Problem Statement</h2>
+            <p>
+              <strong>Project:</strong> Financia — A Scalable Personal Budget
+              Tracker (Web + Mobile)
+            </p>
+            <p>
+              <strong>Problem Statement:</strong> Many users rely on manual
+              tracking (notebooks, spreadsheets) which is error-prone, hard to
+              analyze, and lacks automation and secure storage. This reduces the
+              ability to plan, save, and make informed financial decisions.
+            </p>
+            <p class="fragment">
+              <strong>Justification:</strong> A localized, secure, and
+              user-friendly app can increase financial awareness and support
+              behavioral change through automated categorization, visual
+              reports, and budgeting features tailored to local contexts.
+            </p>
+            <p class="quote fragment">
+              “Providing insight is the cornerstone of improving financial
+              decisions.”
+            </p>
+          </div>
+        </section>
+
+        <!-- 5: Objectives -->
+        <section>
+          <div class="content">
+            <h2>3. Objectives of the Project</h2>
+            <p>
+              <strong>General Objective:</strong> Design and implement a
+              scalable, secure personal budget tracker that helps users monitor
+              and manage income and expenses.
+            </p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>O1:</strong> Implement a secure backend with RESTful
+                APIs (Laravel, PostgreSQL).
+              </li>
+              <li class="fragment">
+                <strong>O2:</strong> Provide responsive frontends (React for
+                web, Flutter for mobile).
+              </li>
+              <li class="fragment">
+                <strong>O3:</strong> Enable core features: transaction CRUD,
+                categorization, budgets, and analytical reporting.
+              </li>
+              <li class="fragment">
+                <strong>O4:</strong> Ensure performance and scalability
+                (indexes, eager loading, cloud-ready deployment).
+              </li>
+            </ul>
+            <p class="muted">
+              These objectives guided architectural choices, testing priorities,
+              and deployment decisions.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6: Literature Review -->
+        <section>
+          <div class="content">
+            <h2>4. Literature Review (brief)</h2>
+            <p>
+              Relevant literature and existing solutions were reviewed to ground
+              design decisions:
+            </p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Consumer finance apps</strong> (Mint, YNAB) emphasize
+                automation and visualization; however many are not localized for
+                Ethiopian users or local currencies.
+              </li>
+              <li class="fragment">
+                <strong>Technical references:</strong> Laravel best practices
+                for REST APIs, Sanctum for token-based auth, and PostgreSQL
+                indexing strategies for performance.
+              </li>
+              <li class="fragment">
+                <strong>User behavior studies</strong> suggest visual feedback
+                and categorization increase sustained use of budgeting tools.
+              </li>
+            </ul>
+            <p class="muted">
+              Financia adopts those best practices while addressing local
+              usability and security needs.
+            </p>
+          </div>
+        </section>
+
+        <!-- 7: Functional Requirements -->
+        <section>
+          <div class="content">
+            <h2>5. Functional Requirements</h2>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Authentication:</strong> Secure registration, login,
+                token handling, and password recovery.
+              </li>
+              <li class="fragment">
+                <strong>Transaction Management:</strong> Add/Edit/Delete income
+                and expenses with timestamps and notes.
+              </li>
+              <li class="fragment">
+                <strong>Categorization & Budgets:</strong> User-defined
+                categories and monthly budget targets with alerts.
+              </li>
+              <li class="fragment">
+                <strong>Reporting:</strong> Monthly/annual summaries, trend
+                charts, and CSV export.
+              </li>
+              <li class="fragment">
+                <strong>Admin Functions:</strong> User management, system
+                metrics, and data backups.
+              </li>
+            </ul>
+            <p class="muted">
+              Each requirement maps to API endpoints and corresponding UI flows
+              tested during implementation.
+            </p>
+          </div>
+        </section>
+
+        <!-- 8a: System Models - Use Case Explanation -->
+        <section>
+          <div class="content">
+            <h2>6. System Models — Use Case Diagram</h2>
+            <p>
+              The use case model shows how actors (User, Admin) interact with
+              the system to achieve goals.
+            </p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>User:</strong> Authenticate → Manage Transactions → View
+                Reports → Configure Budgets.
+              </li>
+              <li class="fragment">
+                <strong>Admin:</strong> Manage users, review system logs, and
+                maintain data health.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 8b: System Models - Use Case Diagram Image -->
+        <section>
+          <div class="content">
+            <h2>Use Case Diagram</h2>
+            <img
+              src="./usecase.png"
+              alt="Use Case Diagram"
+              class="diagram fragment"
+            />
+            <p class="muted">
+              (Replace <code>usecase.png</code> with your diagram file if you
+              have it.)
+            </p>
+          </div>
+        </section>
+
+        <!-- 9a: System Models - Class Explanation -->
+        <section>
+          <div class="content">
+            <h2>6. System Models — Class Diagram</h2>
+            <p>
+              The domain model emphasizes clear relationships and referential
+              integrity:
+            </p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>User</strong> — attributes: id, name, email; relations:
+                hasMany Transactions, Budgets, Categories.
+              </li>
+              <li class="fragment">
+                <strong>Transaction</strong> — attributes: amount, type, date,
+                description; relations: belongsTo User, belongsTo Category.
+              </li>
+              <li class="fragment">
+                <strong>Category</strong> — attributes: name, defaultFlag;
+                relations: belongsTo User (nullable).
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 9b: System Models - Class Diagram Image -->
+        <section>
+          <div class="content">
+            <h2>Class Diagram</h2>
+            <img
+              src="./class.png"
+              alt="Class Diagram"
+              class="diagram fragment"
+            />
+          </div>
+        </section>
+
+        <!-- 10: Methodology & Tools -->
+        <section>
+          <div class="content">
+            <h2>7. Methodology & Tools</h2>
+            <p>
+              <strong>Development Methodology:</strong> Agile Scrum — weekly
+              sprints, backlog grooming, daily stand-ups, and iterative delivery
+              of features.
+            </p>
+            <p><strong>Primary Tools & Stack:</strong></p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Backend:</strong> Laravel 8/9, Eloquent ORM, Sanctum for
+                authentication, PostgreSQL for storage.
+              </li>
+              <li class="fragment">
+                <strong>Frontend:</strong> React (Web) and Flutter (Mobile) for
+                responsive UIs.
+              </li>
+              <li class="fragment">
+                <strong>Other:</strong> Figma for design, GitHub for version
+                control, Trello for task management, Postman for API testing,
+                PHPUnit for backend tests.
+              </li>
+            </ul>
+            <p class="muted">
+              These choices targeted maintainability, community support, and
+              deployment readiness on cloud platforms.
+            </p>
+          </div>
+        </section>
+
+        <!-- 11: Implementation Details -->
+        <section>
+          <div class="content">
+            <h2>8. Implementation Process</h2>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Schema Design:</strong> Normalized tables (users,
+                transactions, categories, budgets) with foreign keys and indexes
+                for performance.
+              </li>
+              <li class="fragment">
+                <strong>API Development:</strong> RESTful endpoints for CRUD
+                operations with request validation and resource transformers.
+              </li>
+              <li class="fragment">
+                <strong>Security:</strong> Authentication via Sanctum tokens,
+                input validation, and role-based endpoints for admin tasks.
+              </li>
+              <li class="fragment">
+                <strong>Testing & Deployment:</strong> Unit tests for business
+                logic, Postman collections for integration tests, and staging
+                deployment on a cloud instance.
+              </li>
+            </ul>
+            <p class="muted">
+              Example endpoints: <code>/api/login</code>,
+              <code>/api/transactions</code>, <code>/api/reports/monthly</code>.
+            </p>
+          </div>
+        </section>
+
+        <!-- 12: Challenges & Solutions -->
+        <section>
+          <div class="content">
+            <h2>9. Challenges & Solutions</h2>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Performance (N+1 queries):</strong> Solved through eager
+                loading with Eloquent and adding appropriate DB indexes for
+                frequent queries.
+              </li>
+              <li class="fragment">
+                <strong>CORS & API Security:</strong> Proper CORS middleware
+                configuration and secure token handling reduced cross-origin and
+                session issues.
+              </li>
+              <li class="fragment">
+                <strong>Token Expiry & UX:</strong> Implemented refresh tokens
+                and clear client notifications to avoid abrupt logouts.
+              </li>
+              <li class="fragment">
+                <strong>Testing Coverage:</strong> Prioritized critical business
+                logic for unit tests and added integration tests for API flows.
+              </li>
+            </ul>
+            <p class="muted">
+              Each solution was validated through performance profiling and user
+              testing sessions with internal stakeholders.
+            </p>
+          </div>
+        </section>
+
+        <!-- 13: Internship Benefits -->
+        <section>
+          <div class="content">
+            <h2>10. Internship Benefits & Learning Outcomes</h2>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>Technical Skills:</strong> Advanced backend development,
+                database design, API security, and testing methodologies.
+              </li>
+              <li class="fragment">
+                <strong>Professional Skills:</strong> Agile teamwork, code
+                reviews, documentation, and task estimation.
+              </li>
+              <li class="fragment">
+                <strong>Personal Growth:</strong> Improved problem-solving, time
+                management, and exposure to deployment pipelines.
+              </li>
+            </ul>
+            <p class="muted">
+              The experience confirmed my interest in backend engineering and
+              highlighted areas for future study (DevOps and performance
+              engineering).
+            </p>
+          </div>
+        </section>
+
+        <!-- 14: Conclusion & Recommendations -->
+        <section>
+          <div class="content">
+            <h2>11. Conclusion & Recommendations</h2>
+            <p>
+              <strong>Conclusion:</strong> The project achieved its objectives:
+              a secure backend, robust API surface, and a foundation for
+              responsive frontends to support personal budgeting needs.
+            </p>
+            <p><strong>Recommendations:</strong></p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                <strong>For Kuraz:</strong> Improve onboarding docs and invest
+                in CI/CD automation for faster releases.
+              </li>
+              <li class="fragment">
+                <strong>For the University:</strong> Integrate DevOps modules
+                and industry-aligned projects into the curriculum.
+              </li>
+              <li class="fragment">
+                <strong>For Future Interns:</strong> Focus on testing and
+                documentation early in the project lifecycle.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 15: Demo -->
+        <section>
+          <div class="content">
+            <h2>12. Prototype Demonstration (Live)</h2>
+            <p>Planned demo steps (to be performed on your machine):</p>
+            <ul class="spaced-list">
+              <li class="fragment">
+                1) User login and authentication flow with Sanctum tokens.
+              </li>
+              <li class="fragment">
+                2) Add an income and expense entry and demonstrate real-time
+                dashboard update.
+              </li>
+              <li class="fragment">
+                3) Show monthly report generation and CSV export.
+              </li>
+              <li class="fragment">
+                4) Briefly open API Postman collection to show endpoints and
+                sample responses.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 16: Q&A -->
+        <section
+          data-background-gradient="linear-gradient(to right, #0f2027, #203a43, #2c5364)"
+        >
+          <div class="content">
+            <h2>13. Thank You — Q&A</h2>
+            <p class="muted">
+              Thank you for listening. I welcome any questions or feedback from
+              the panel.
+            </p>
+            <p style="margin-top: 1.2em">
+              <strong>Contact:</strong> Sifan Geremu — Email:
+              <em>your.email@example.com</em>
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Reveal.js script -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+    <script>
+      // Initialize Reveal with animated transitions and fragment support
+      Reveal.initialize({
+        hash: true,
+        transition: "slide", // slide, fade, convex, concave, zoom
+        backgroundTransition: "convex",
+        controls: true,
+        progress: true,
+        slideNumber: true,
+        fragments: true,
+        embedded: false,
+        // Optional: increase the view distance for smoother animations on slower machines
+        viewDistance: 3,
+      });
+    </script>
+  </body>
+</html>
